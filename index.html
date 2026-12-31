@@ -1,0 +1,2630 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#163300">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Credits — Wise-Style Credit Tracker</title>
+    <!-- Google Fonts: Inter & Material Symbols Rounded -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,0&display=swap" rel="stylesheet">
+    <style>
+        /* Design Tokens: Wise Bank System */
+        :root {
+            --forest: #163300;
+            --forest-light: #224d00;
+            --forest-soft: #e8efe4;
+            --lime: #9fe870;
+            --lime-dark: #80cf4f;
+            --lime-tint: rgba(159, 232, 112, 0.25);
+            --bg: #f2f5f7;
+            --card: #ffffff;
+            --text: #163300;
+            --muted: #5d6b52;
+            --border: #e2e7e0;
+            --danger: #d93025;
+            --danger-bg: #fce8e6;
+            --shadow-sm: 0 2px 8px rgba(22, 51, 0, 0.05);
+            --shadow-md: 0 8px 24px rgba(22, 51, 0, 0.10);
+            --shadow-lg: 0 18px 42px rgba(22, 51, 0, 0.18);
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 22px;
+            --radius-pill: 999px;
+            --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Reset & Base */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #e6ebee;
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Material Symbols Rounded Defaults */
+        .material-symbols-rounded {
+            font-family: 'Material Symbols Rounded';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 20px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+            font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+            user-select: none;
+        }
+
+        .material-symbols-rounded.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Centered Mobile App Shell */
+        .app-shell {
+            width: 100%;
+            max-width: 440px;
+            min-height: 100dvh;
+            margin: 0 auto;
+            background-color: var(--bg);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 40px rgba(22, 51, 0, 0.12);
+            overflow-x: hidden;
+        }
+
+        @media (min-width: 480px) {
+            body {
+                padding: 16px 0;
+            }
+            .app-shell {
+                min-height: calc(100dvh - 32px);
+                border-radius: 28px;
+                overflow: hidden;
+            }
+        }
+
+        /* Sticky Top App Bar (Clean Brand Only) */
+        .top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(242, 245, 247, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 16px 18px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-logo {
+            width: 34px;
+            height: 34px;
+            border-radius: 12px;
+            background: var(--lime);
+            color: var(--forest);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .brand-title {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--forest);
+        }
+
+        .icon-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--forest);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform var(--transition), background-color var(--transition), border-color var(--transition);
+        }
+
+        .icon-btn:hover {
+            background: var(--forest-soft);
+        }
+
+        .icon-btn:active {
+            transform: scale(0.92);
+        }
+
+        /* Main Scroll Area */
+        .content {
+            flex: 1;
+            padding: 4px 16px 108px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* Enhanced Summary Hero Card */
+        .summary-card {
+            background: linear-gradient(145deg, var(--forest) 0%, #1f4400 100%);
+            color: #ffffff;
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-card::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(159, 232, 112, 0.16) 0%, transparent 70%);
+            top: -45px;
+            right: -30px;
+            pointer-events: none;
+        }
+
+        .summary-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .summary-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: rgba(255, 255, 255, 0.72);
+            margin-bottom: 4px;
+        }
+
+        .summary-amount {
+            font-size: 31px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            color: #ffffff;
+        }
+
+        .summary-amount .currency {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--lime);
+            margin-left: 4px;
+        }
+
+        .summary-badge {
+            background: rgba(159, 232, 112, 0.18);
+            border: 1px solid rgba(159, 232, 112, 0.35);
+            color: var(--lime);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: var(--radius-pill);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+
+        .summary-badge .material-symbols-rounded {
+            font-size: 14px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: var(--radius-pill);
+            overflow: hidden;
+            margin-bottom: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--lime);
+            border-radius: var(--radius-pill);
+            width: 0%;
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .summary-breakdown {
+            display: grid;
+            grid-template-columns: 1.2fr 0.65fr 1.15fr;
+            gap: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .breakdown-pill {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .breakdown-label {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: rgba(255, 255, 255, 0.66);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+        }
+
+        .breakdown-value {
+            font-size: 13px;
+            font-weight: 800;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .breakdown-value.lime {
+            color: var(--lime);
+        }
+
+        /* Tabs */
+        .tabs-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: #e5ebe2;
+            padding: 4px;
+            border-radius: var(--radius-md);
+        }
+
+        .tab-btn {
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 10px 12px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: background-color var(--transition), color var(--transition), box-shadow var(--transition);
+        }
+
+        .tab-btn.active {
+            background: var(--card);
+            color: var(--forest);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tab-count {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: var(--radius-pill);
+            background: rgba(22, 51, 0, 0.08);
+            color: var(--muted);
+            transition: background-color var(--transition), color var(--transition);
+        }
+
+        .tab-btn.active .tab-count {
+            background: var(--lime);
+            color: var(--forest);
+        }
+
+        /* Search & Sort Controls Row */
+        .controls-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+        }
+
+        .search-wrap {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-wrap .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            font-size: 18px;
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            height: 42px;
+            padding: 0 34px 0 38px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: var(--card);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--forest);
+            outline: none;
+            transition: border-color var(--transition), box-shadow var(--transition);
+        }
+
+        .search-input::placeholder {
+            color: var(--muted);
+            opacity: 0.75;
+        }
+
+        .search-input:focus {
+            border-color: var(--forest);
+            box-shadow: 0 0 0 3px rgba(159, 232, 112, 0.35);
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: none;
+            background: var(--bg);
+            color: var(--muted);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .search-clear.visible {
+            display: inline-flex;
+        }
+
+        .search-clear .material-symbols-rounded {
+            font-size: 15px;
+        }
+
+        /* Sort Dropdown */
+        .sort-wrapper {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .sort-btn {
+            height: 42px;
+            padding: 0 12px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--forest);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
+            white-space: nowrap;
+        }
+
+        .sort-btn:hover {
+            background: var(--forest-soft);
+        }
+
+        .sort-btn:active {
+            transform: scale(0.96);
+        }
+
+        .sort-btn .material-symbols-rounded {
+            font-size: 18px;
+        }
+
+        .sort-btn .chevron {
+            font-size: 16px;
+            color: var(--muted);
+            transition: transform var(--transition);
+        }
+
+        .sort-btn[aria-expanded="true"] .chevron {
+            transform: rotate(180deg);
+        }
+
+        .sort-menu {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 8px);
+            width: 215px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: var(--shadow-lg);
+            padding: 6px;
+            z-index: 40;
+            display: none;
+            transform-origin: top right;
+            animation: dropdownIn 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .sort-menu.open {
+            display: block;
+        }
+
+        .sort-option {
+            width: 100%;
+            border: none;
+            background: transparent;
+            color: var(--forest);
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 10px 11px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            cursor: pointer;
+            text-align: left;
+            transition: background-color 0.15s ease;
+        }
+
+        .sort-option:hover {
+            background: var(--bg);
+        }
+
+        .sort-option.active {
+            background: var(--lime-tint);
+            color: var(--forest);
+            font-weight: 700;
+        }
+
+        .sort-option-left {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .sort-option-left .material-symbols-rounded {
+            font-size: 18px;
+            color: var(--muted);
+        }
+
+        .sort-option.active .sort-option-left .material-symbols-rounded {
+            color: var(--forest);
+        }
+
+        .sort-option .check-icon {
+            font-size: 18px;
+            color: var(--forest);
+            display: none;
+        }
+
+        .sort-option.active .check-icon {
+            display: inline-flex;
+        }
+
+        /* Credit List & Cards */
+        .credit-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+        }
+
+        .credit-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 13px 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+            position: relative;
+            will-change: transform;
+            user-select: none;
+        }
+
+        .credit-card.dragging {
+            z-index: 30;
+            box-shadow: var(--shadow-lg);
+            border-color: var(--lime-dark);
+            background: #fafff6;
+            transition: box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+
+        .credit-card.is-paid {
+            background: #f8faf8;
+            border-color: #e6ebe3;
+        }
+
+        /* Drag Handle */
+        .drag-handle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 36px;
+            color: var(--muted);
+            cursor: grab;
+            touch-action: none;
+            flex-shrink: 0;
+            border-radius: 8px;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .drag-handle:hover {
+            background: var(--bg);
+            color: var(--forest);
+        }
+
+        .drag-handle:active {
+            cursor: grabbing;
+            background: var(--lime-tint);
+            color: var(--forest);
+        }
+
+        /* Circular Check Button */
+        .check-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid #c3cdc0;
+            background: transparent;
+            color: transparent;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+        }
+
+        .check-btn:hover {
+            border-color: var(--forest);
+            background: var(--lime-tint);
+            color: var(--forest);
+        }
+
+        .check-btn:active {
+            transform: scale(0.88);
+        }
+
+        .check-btn.paid {
+            border-color: var(--forest);
+            background: var(--forest);
+            color: var(--lime);
+        }
+
+        .check-btn .material-symbols-rounded {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        /* Card Info */
+        .card-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .card-title {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--forest);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.3;
+        }
+
+        .credit-card.is-paid .card-title {
+            text-decoration: line-through;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .card-amount {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--forest);
+            margin-top: 2px;
+            line-height: 1.2;
+        }
+
+        .credit-card.is-paid .card-amount {
+            text-decoration: line-through;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .card-amount span {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--muted);
+            margin-left: 2px;
+        }
+
+        /* Card Actions */
+        .card-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .action-icon-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+        }
+
+        .action-icon-btn:hover {
+            background: var(--bg);
+            color: var(--forest);
+        }
+
+        .action-icon-btn:active {
+            transform: scale(0.9);
+        }
+
+        .action-icon-btn .material-symbols-rounded {
+            font-size: 18px;
+        }
+
+        .move-arrows {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .move-arrow-btn {
+            width: 24px;
+            height: 18px;
+            border: none;
+            background: var(--bg);
+            color: var(--forest);
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.15s ease, opacity 0.15s ease;
+        }
+
+        .move-arrow-btn:hover:not(:disabled) {
+            background: var(--lime);
+        }
+
+        .move-arrow-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .move-arrow-btn .material-symbols-rounded {
+            font-size: 16px;
+        }
+
+        .reuse-btn {
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--forest);
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: var(--radius-pill);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
+        }
+
+        .reuse-btn:hover {
+            background: var(--lime);
+            border-color: var(--lime-dark);
+        }
+
+        .reuse-btn:active {
+            transform: scale(0.94);
+        }
+
+        .reuse-btn .material-symbols-rounded {
+            font-size: 15px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--muted);
+            display: none;
+        }
+
+        .empty-state.visible {
+            display: block;
+        }
+
+        .empty-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: #e5ebe2;
+            color: var(--forest);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+
+        .empty-icon .material-symbols-rounded {
+            font-size: 26px;
+        }
+
+        .empty-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--forest);
+            margin-bottom: 4px;
+        }
+
+        .empty-desc {
+            font-size: 12.5px;
+            margin-bottom: 14px;
+        }
+
+        .empty-cta-btn {
+            border: none;
+            background: var(--forest);
+            color: var(--lime);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 10px 18px;
+            border-radius: var(--radius-pill);
+            display: none;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: background-color var(--transition), transform var(--transition);
+        }
+
+        .empty-cta-btn.visible {
+            display: inline-flex;
+        }
+
+        .empty-cta-btn:hover {
+            background: var(--forest-light);
+        }
+
+        .empty-cta-btn:active {
+            transform: scale(0.95);
+        }
+
+        .empty-cta-btn .material-symbols-rounded {
+            font-size: 18px;
+        }
+
+        /* Floating Action Button (+ Add) */
+        .fab-container {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 440px;
+            padding: 0 20px;
+            display: flex;
+            justify-content: flex-end;
+            pointer-events: none;
+            z-index: 35;
+        }
+
+        @media (min-width: 480px) {
+            .fab-container {
+                bottom: 34px;
+            }
+        }
+
+        .fab-btn {
+            pointer-events: auto;
+            height: 52px;
+            padding: 0 20px;
+            border-radius: var(--radius-pill);
+            border: none;
+            background: var(--lime);
+            color: var(--forest);
+            font-family: inherit;
+            font-size: 14.5px;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            box-shadow: 0 10px 26px rgba(22, 51, 0, 0.24);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition);
+        }
+
+        .fab-btn:hover {
+            background: #aef084;
+            transform: translateY(-2px);
+        }
+
+        .fab-btn:active {
+            transform: scale(0.94);
+        }
+
+        .fab-btn .material-symbols-rounded {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        /* Modal Overlay */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 34, 0, 0.48);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 50;
+            padding: 12px;
+        }
+
+        @media (min-width: 480px) {
+            .modal-backdrop {
+                align-items: center;
+            }
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+            animation: fadeIn 0.16s ease;
+        }
+
+        .modal-sheet {
+            width: 100%;
+            max-width: 416px;
+            background: var(--card);
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: var(--shadow-lg);
+            animation: sheetUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--forest);
+            letter-spacing: -0.02em;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--forest);
+            margin-bottom: 6px;
+        }
+
+        .form-input {
+            width: 100%;
+            height: 48px;
+            padding: 0 14px;
+            border-radius: 14px;
+            border: 1.5px solid var(--border);
+            background: var(--bg);
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--forest);
+            outline: none;
+            transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
+        }
+
+        .form-input:focus {
+            background: var(--card);
+            border-color: var(--forest);
+            box-shadow: 0 0 0 3px rgba(159, 232, 112, 0.35);
+        }
+
+        .amount-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .amount-input-wrap {
+            flex: 1;
+            position: relative;
+        }
+
+        .amount-input-wrap .form-input {
+            padding-right: 46px;
+            font-weight: 800;
+        }
+
+        .currency-suffix {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+            pointer-events: none;
+        }
+
+        .extra-toggle-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            border: 1.5px solid rgba(128, 207, 79, 0.6);
+            background: var(--lime-tint);
+            color: var(--forest);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background-color var(--transition), transform var(--transition);
+        }
+
+        .extra-toggle-btn.visible {
+            display: inline-flex;
+        }
+
+        .extra-toggle-btn:hover {
+            background: var(--lime);
+        }
+
+        .extra-toggle-btn:active {
+            transform: scale(0.93);
+        }
+
+        .extra-toggle-btn .material-symbols-rounded {
+            font-size: 24px;
+        }
+
+        /* Inline Add Extra Amount Panel */
+        .extra-panel {
+            display: none;
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            animation: dropdownIn 0.16s ease;
+        }
+
+        .extra-panel.open {
+            display: block;
+        }
+
+        .extra-panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .extra-panel-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--forest);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .extra-panel-title .material-symbols-rounded {
+            font-size: 16px;
+        }
+
+        .extra-cancel-btn {
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--muted);
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+
+        .extra-cancel-btn:hover {
+            color: var(--forest);
+        }
+
+        .extra-input-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .extra-input-wrap {
+            flex: 1;
+            position: relative;
+        }
+
+        .extra-input {
+            width: 100%;
+            height: 40px;
+            padding: 0 38px 0 12px;
+            border-radius: 11px;
+            border: 1.5px solid var(--border);
+            background: var(--card);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--forest);
+            outline: none;
+        }
+
+        .extra-input:focus {
+            border-color: var(--forest);
+        }
+
+        .extra-apply-btn {
+            height: 40px;
+            padding: 0 14px;
+            border-radius: 11px;
+            border: none;
+            background: var(--forest);
+            color: var(--lime);
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background-color var(--transition), transform var(--transition);
+        }
+
+        .extra-apply-btn:hover {
+            background: var(--forest-light);
+        }
+
+        .extra-apply-btn:active {
+            transform: scale(0.95);
+        }
+
+        .extra-apply-btn .material-symbols-rounded {
+            font-size: 17px;
+        }
+
+        .extra-preview {
+            display: none;
+            margin-top: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            align-items: center;
+            gap: 5px;
+        }
+
+        .extra-preview.visible {
+            display: flex;
+        }
+
+        .extra-preview .material-symbols-rounded {
+            font-size: 15px;
+            color: var(--forest);
+        }
+
+        /* Modal Action Buttons */
+        .modal-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .btn-primary {
+            flex: 1;
+            height: 48px;
+            border-radius: var(--radius-pill);
+            border: none;
+            background: var(--forest);
+            color: var(--lime);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: background-color var(--transition), transform var(--transition);
+        }
+
+        .btn-primary:hover {
+            background: var(--forest-light);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-cancel-modal {
+            height: 48px;
+            padding: 0 18px;
+            border-radius: var(--radius-pill);
+            border: 1.5px solid var(--border);
+            background: var(--card);
+            color: var(--forest);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color var(--transition), transform var(--transition);
+        }
+
+        .btn-cancel-modal:hover {
+            background: var(--bg);
+        }
+
+        .btn-cancel-modal:active {
+            transform: scale(0.97);
+        }
+
+        .btn-danger {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-pill);
+            border: 1px solid #f5c2be;
+            background: var(--danger-bg);
+            color: var(--danger);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform var(--transition), background-color var(--transition);
+        }
+
+        .btn-danger.visible {
+            display: inline-flex;
+        }
+
+        .btn-danger:active {
+            transform: scale(0.93);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            background: var(--forest);
+            color: #ffffff;
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 10px 16px;
+            border-radius: var(--radius-pill);
+            box-shadow: var(--shadow-lg);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 60;
+            transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast .material-symbols-rounded {
+            font-size: 17px;
+            color: var(--lime);
+        }
+
+        /* Confirm Delete Modal */
+        .confirm-sheet {
+            max-width: 360px;
+            text-align: center;
+            padding: 24px 20px 20px;
+        }
+
+        .confirm-icon-wrap {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--danger-bg);
+            color: var(--danger);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 14px;
+        }
+
+        .confirm-icon-wrap .material-symbols-rounded {
+            font-size: 26px;
+        }
+
+        .confirm-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--forest);
+            margin-bottom: 6px;
+            letter-spacing: -0.02em;
+        }
+
+        .confirm-desc {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.45;
+            margin-bottom: 20px;
+        }
+
+        .confirm-desc strong {
+            color: var(--forest);
+            font-weight: 700;
+        }
+
+        .confirm-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-secondary {
+            height: 46px;
+            border-radius: var(--radius-pill);
+            border: 1.5px solid var(--border);
+            background: var(--card);
+            color: var(--forest);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color var(--transition), transform var(--transition);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg);
+        }
+
+        .btn-secondary:active {
+            transform: scale(0.97);
+        }
+
+        .btn-danger-solid {
+            height: 46px;
+            border-radius: var(--radius-pill);
+            border: none;
+            background: var(--danger);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: opacity var(--transition), transform var(--transition);
+        }
+
+        .btn-danger-solid:hover {
+            opacity: 0.92;
+        }
+
+        .btn-danger-solid:active {
+            transform: scale(0.97);
+        }
+
+        .btn-danger-solid .material-symbols-rounded {
+            font-size: 18px;
+        }
+
+        /* Undo Snackbar with Countdown & Progress Bar */
+        .undo-toast {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            width: calc(100% - 32px);
+            max-width: 408px;
+            background: var(--forest);
+            color: #ffffff;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 65;
+            transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .undo-toast.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .undo-toast-body {
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .undo-toast-info {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+            font-size: 12.5px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .undo-toast-info .material-symbols-rounded {
+            font-size: 18px;
+            color: var(--lime);
+            flex-shrink: 0;
+        }
+
+        .undo-toast-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .undo-btn {
+            border: none;
+            background: var(--lime);
+            color: var(--forest);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 7px 12px;
+            border-radius: var(--radius-pill);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .undo-btn:hover {
+            background: #aef084;
+        }
+
+        .undo-btn:active {
+            transform: scale(0.94);
+        }
+
+        .undo-btn .material-symbols-rounded {
+            font-size: 15px;
+        }
+
+        .undo-progress-track {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .undo-progress-bar {
+            width: 100%;
+            height: 100%;
+            background: var(--lime);
+            transform-origin: left center;
+        }
+
+        /* Keyframes */
+        @keyframes dropdownIn {
+            from {
+                opacity: 0;
+                transform: scale(0.94) translateY(-4px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes sheetUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Clean Sticky Top Bar (No '+' button) -->
+        <header class="top-bar">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true">
+                    <span class="material-symbols-rounded filled">account_balance_wallet</span>
+                </div>
+                <span class="brand-title">Credits</span>
+            </div>
+        </header>
+
+        <main class="content">
+            <!-- Enhanced Summary Hero Card -->
+            <section class="summary-card" aria-label="Balance Summary">
+                <div class="summary-top">
+                    <div>
+                        <div class="summary-label">Remaining to pay</div>
+                        <div class="summary-amount tabular-nums">
+                            <span id="totalRemainingText">0</span><span class="currency">DH</span>
+                        </div>
+                    </div>
+                    <div class="summary-badge tabular-nums">
+                        <span class="material-symbols-rounded">trending_up</span>
+                        <span id="progressPercentText">0% paid</span>
+                    </div>
+                </div>
+
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progressBarTrack">
+                    <div class="progress-fill" id="progressBarFill"></div>
+                </div>
+
+                <div class="summary-breakdown">
+                    <div class="breakdown-pill">
+                        <div class="breakdown-label">
+                            <span>Paid</span>
+                            <span id="paidCountBadge" class="tabular-nums">0</span>
+                        </div>
+                        <div class="breakdown-value lime tabular-nums" id="totalPaidText">0 DH</div>
+                    </div>
+                    <div class="breakdown-pill">
+                        <div class="breakdown-label">
+                            <span>Active</span>
+                        </div>
+                        <div class="breakdown-value tabular-nums" id="activeCountBadge">0</div>
+                    </div>
+                    <div class="breakdown-pill">
+                        <div class="breakdown-label">
+                            <span>Total</span>
+                        </div>
+                        <div class="breakdown-value tabular-nums" id="totalAllText">0 DH</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Active / Paid Tabs -->
+            <nav class="tabs-container" aria-label="Credit Lists">
+                <button type="button" class="tab-btn active" data-tab="active" id="tabActive">
+                    <span>Active</span>
+                    <span class="tab-count tabular-nums" id="activeCount">0</span>
+                </button>
+                <button type="button" class="tab-btn" data-tab="paid" id="tabPaid">
+                    <span>Paid</span>
+                    <span class="tab-count tabular-nums" id="paidCount">0</span>
+                </button>
+            </nav>
+
+            <!-- Search & Sort Dropdown -->
+            <div class="controls-row">
+                <div class="search-wrap">
+                    <span class="material-symbols-rounded search-icon">search</span>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search credits..." aria-label="Search credits">
+                    <button type="button" id="clearSearchBtn" class="search-clear" aria-label="Clear search">
+                        <span class="material-symbols-rounded">close</span>
+                    </button>
+                </div>
+
+                <div class="sort-wrapper">
+                    <button type="button" id="sortDropdownBtn" class="sort-btn" aria-haspopup="menu" aria-expanded="false">
+                        <span class="material-symbols-rounded" id="sortBtnIcon">schedule</span>
+                        <span id="sortBtnLabel">Recent</span>
+                        <span class="material-symbols-rounded chevron">expand_more</span>
+                    </button>
+
+                    <div id="sortDropdownMenu" class="sort-menu" role="menu">
+                        <button type="button" role="menuitem" class="sort-option" data-sort="recent">
+                            <span class="sort-option-left">
+                                <span class="material-symbols-rounded">schedule</span>
+                                <span>Recently added</span>
+                            </span>
+                            <span class="material-symbols-rounded check-icon">check</span>
+                        </button>
+                        <button type="button" role="menuitem" class="sort-option" data-sort="highest">
+                            <span class="sort-option-left">
+                                <span class="material-symbols-rounded">south</span>
+                                <span>Highest amount</span>
+                            </span>
+                            <span class="material-symbols-rounded check-icon">check</span>
+                        </button>
+                        <button type="button" role="menuitem" class="sort-option" data-sort="lowest">
+                            <span class="sort-option-left">
+                                <span class="material-symbols-rounded">north</span>
+                                <span>Lowest amount</span>
+                            </span>
+                            <span class="material-symbols-rounded check-icon">check</span>
+                        </button>
+                        <button type="button" role="menuitem" class="sort-option" data-sort="alpha">
+                            <span class="sort-option-left">
+                                <span class="material-symbols-rounded">sort_by_alpha</span>
+                                <span>A–Z (Alphabetical)</span>
+                            </span>
+                            <span class="material-symbols-rounded check-icon">check</span>
+                        </button>
+                        <button type="button" role="menuitem" class="sort-option" data-sort="manual">
+                            <span class="sort-option-left">
+                                <span class="material-symbols-rounded">drag_indicator</span>
+                                <span>Manual order</span>
+                            </span>
+                            <span class="material-symbols-rounded check-icon">check</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Credit List -->
+            <section id="creditList" class="credit-list" aria-live="polite"></section>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state">
+                <div class="empty-icon">
+                    <span class="material-symbols-rounded" id="emptyIcon">receipt_long</span>
+                </div>
+                <div class="empty-title" id="emptyTitle">No credits yet</div>
+                <div class="empty-desc" id="emptyDesc">Start tracking your bills and debts in one place.</div>
+                <button type="button" id="emptyAddBtn" class="empty-cta-btn">
+                    <span class="material-symbols-rounded">add</span>
+                    <span>Add credit</span>
+                </button>
+            </div>
+        </main>
+
+        <!-- Single Reliable Floating Action Button (+ Add) -->
+        <div class="fab-container">
+            <button type="button" id="fabAddBtn" class="fab-btn" aria-label="Add new credit">
+                <span class="material-symbols-rounded">add</span>
+                <span>Add</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Add / Edit Credit Modal -->
+    <div id="creditModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h2 id="modalTitle" class="modal-title">Add Credit</h2>
+                <button type="button" id="closeModalBtn" class="icon-btn" aria-label="Close modal">
+                    <span class="material-symbols-rounded">close</span>
+                </button>
+            </div>
+
+            <form id="creditForm">
+                <input type="hidden" id="editItemId">
+
+                <div class="form-group">
+                    <label for="inputTitle" class="form-label">Title</label>
+                    <input type="text" id="inputTitle" class="form-input" placeholder="e.g., Wi-Fi home, AXA" required autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label for="inputAmount" class="form-label">Amount (DH)</label>
+                    <div class="amount-row">
+                        <div class="amount-input-wrap">
+                            <input type="number" id="inputAmount" class="form-input tabular-nums" placeholder="0" min="0.01" step="any" required>
+                            <span class="currency-suffix">DH</span>
+                        </div>
+                        <button type="button" id="toggleExtraAmountBtn" class="extra-toggle-btn" title="Add extra amount" aria-label="Add extra amount">
+                            <span class="material-symbols-rounded">add</span>
+                        </button>
+                    </div>
+
+                    <!-- Inline Add Extra Amount Panel -->
+                    <div id="extraAmountPanel" class="extra-panel">
+                        <div class="extra-panel-header">
+                            <span class="extra-panel-title">
+                                <span class="material-symbols-rounded">add_circle</span>
+                                <span>Add extra amount</span>
+                            </span>
+                            <button type="button" id="cancelExtraAmountBtn" class="extra-cancel-btn">Cancel</button>
+                        </div>
+                        <div class="extra-input-row">
+                            <div class="extra-input-wrap">
+                                <input type="number" id="extraAmountInput" class="extra-input tabular-nums" placeholder="Extra amount" min="0.01" step="any">
+                                <span class="currency-suffix">DH</span>
+                            </div>
+                            <button type="button" id="applyExtraAmountBtn" class="extra-apply-btn">
+                                <span class="material-symbols-rounded">check</span>
+                                <span>Add</span>
+                            </button>
+                        </div>
+                        <div id="extraAmountPreview" class="extra-preview tabular-nums">
+                            <span class="material-symbols-rounded">calculate</span>
+                            <span id="extraAmountPreviewText"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="deleteInModalBtn" class="btn-danger" title="Delete credit" aria-label="Delete credit">
+                        <span class="material-symbols-rounded">delete</span>
+                    </button>
+                    <button type="button" id="cancelModalBtn" class="btn-cancel-modal">Cancel</button>
+                    <button type="submit" class="btn-primary">
+                        <span class="material-symbols-rounded">check</span>
+                        <span id="saveModalText">Add Credit</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirm Delete Modal -->
+    <div id="confirmDeleteModal" class="modal-backdrop" role="alertdialog" aria-modal="true" aria-labelledby="confirmDeleteTitle" aria-describedby="confirmDeleteDesc">
+        <div class="modal-sheet confirm-sheet">
+            <div class="confirm-icon-wrap" aria-hidden="true">
+                <span class="material-symbols-rounded">delete_forever</span>
+            </div>
+            <h3 id="confirmDeleteTitle" class="confirm-title">Delete credit?</h3>
+            <p id="confirmDeleteDesc" class="confirm-desc tabular-nums">
+                Are you sure you want to delete this item?
+            </p>
+            <div class="confirm-actions">
+                <button type="button" id="cancelDeleteBtn" class="btn-secondary">Cancel</button>
+                <button type="button" id="confirmDeleteBtn" class="btn-danger-solid">
+                    <span class="material-symbols-rounded">delete</span>
+                    <span>Delete</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Undo Delete Snackbar -->
+    <div id="undoToast" class="undo-toast" role="status" aria-live="assertive">
+        <div class="undo-toast-body">
+            <div class="undo-toast-info">
+                <span class="material-symbols-rounded" id="undoToastIcon">delete</span>
+                <span id="undoToastText" class="undo-toast-text tabular-nums"></span>
+            </div>
+            <button type="button" id="undoDeleteBtn" class="undo-btn tabular-nums">
+                <span class="material-symbols-rounded">undo</span>
+                <span id="undoBtnLabel">Undo (3s)</span>
+            </button>
+        </div>
+        <div class="undo-progress-track">
+            <div id="undoProgressBar" class="undo-progress-bar"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <span class="material-symbols-rounded" id="toastIcon">check_circle</span>
+        <span id="toastText">Saved</span>
+    </div>
+
+    <script>
+        function init() {
+            'use strict';
+
+            const STORAGE_KEY = 'wise_credit_tracker_v5';
+            const SORT_KEY = 'wise_credit_tracker_sort_v5';
+            const BASE_TIME = 1700000000000;
+
+            const TEMPLATE_CREDITS = [
+                // Active / Unpaid (10 items)
+                { id: 'c1', title: 'Wi-Fi home', amount: 250, paid: false, order: 0, createdAt: BASE_TIME + 1000 },
+                { id: 'c2', title: 'Is Tax', amount: 905, paid: false, order: 1, createdAt: BASE_TIME + 2000 },
+                { id: 'c3', title: 'Cupra maison', amount: 931, paid: false, order: 2, createdAt: BASE_TIME + 3000 },
+                { id: 'c4', title: 'assurance', amount: 1400, paid: false, order: 3, createdAt: BASE_TIME + 4000 },
+                { id: 'c5', title: 'Hamza', amount: 1500, paid: false, order: 4, createdAt: BASE_TIME + 5000 },
+                { id: 'c6', title: 'Abdallah', amount: 1350, paid: false, order: 5, createdAt: BASE_TIME + 6000 },
+                { id: 'c7', title: 'Yassine', amount: 2300, paid: false, order: 6, createdAt: BASE_TIME + 7000 },
+                { id: 'c8', title: 'car tax', amount: 1500, paid: false, order: 7, createdAt: BASE_TIME + 8000 },
+                { id: 'c9', title: 'AXA', amount: 6000, paid: false, order: 8, createdAt: BASE_TIME + 9000 },
+                { id: 'c10', title: 'mama', amount: 20500, paid: false, order: 9, createdAt: BASE_TIME + 10000 },
+                // Paid / Done (7 items)
+                { id: 'c11', title: 'domiciliation', amount: 1800, paid: true, order: 10, createdAt: BASE_TIME + 11000 },
+                { id: 'c12', title: 'location', amount: 800, paid: true, order: 11, createdAt: BASE_TIME + 12000 },
+                { id: 'c13', title: 'echange Attijari', amount: 1100, paid: true, order: 12, createdAt: BASE_TIME + 13000 },
+                { id: 'c14', title: 'frais bancaire', amount: 200, paid: true, order: 13, createdAt: BASE_TIME + 14000 },
+                { id: 'c15', title: 'Ali', amount: 120, paid: true, order: 14, createdAt: BASE_TIME + 15000 },
+                { id: 'c16', title: 'car', amount: 7900, paid: true, order: 15, createdAt: BASE_TIME + 16000 },
+                { id: 'c17', title: 'cnss', amount: 1400, paid: true, order: 16, createdAt: BASE_TIME + 17000 }
+            ];
+
+            const SORT_META = {
+                recent: { label: 'Recent', icon: 'schedule' },
+                highest: { label: 'Highest', icon: 'south' },
+                lowest: { label: 'Lowest', icon: 'north' },
+                alpha: { label: 'A–Z', icon: 'sort_by_alpha' },
+                manual: { label: 'Manual', icon: 'drag_indicator' }
+            };
+
+            let credits = loadCredits();
+            let currentTab = 'active';
+            let searchQuery = '';
+            let sortMode = localStorage.getItem(SORT_KEY) || 'recent';
+            if (!SORT_META[sortMode]) sortMode = 'recent';
+            let toastTimer = null;
+
+            // Safe Delete & Undo State
+            let pendingDeleteId = null;
+            let undoAction = null;
+            let undoCountdownTimer = null;
+            let undoRemainingSec = 3;
+
+            // DOM Elements
+            const totalRemainingText = document.getElementById('totalRemainingText');
+            const totalPaidText = document.getElementById('totalPaidText');
+            const totalAllText = document.getElementById('totalAllText');
+            const paidCountBadge = document.getElementById('paidCountBadge');
+            const activeCountBadge = document.getElementById('activeCountBadge');
+            const progressPercentText = document.getElementById('progressPercentText');
+            const progressBarFill = document.getElementById('progressBarFill');
+            const progressBarTrack = document.getElementById('progressBarTrack');
+            const activeCountEl = document.getElementById('activeCount');
+            const paidCountEl = document.getElementById('paidCount');
+            const tabActive = document.getElementById('tabActive');
+            const tabPaid = document.getElementById('tabPaid');
+            const searchInput = document.getElementById('searchInput');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            const sortDropdownBtn = document.getElementById('sortDropdownBtn');
+            const sortDropdownMenu = document.getElementById('sortDropdownMenu');
+            const sortBtnLabel = document.getElementById('sortBtnLabel');
+            const sortBtnIcon = document.getElementById('sortBtnIcon');
+            const creditList = document.getElementById('creditList');
+            const emptyState = document.getElementById('emptyState');
+            const emptyIcon = document.getElementById('emptyIcon');
+            const emptyTitle = document.getElementById('emptyTitle');
+            const emptyDesc = document.getElementById('emptyDesc');
+            const emptyAddBtn = document.getElementById('emptyAddBtn');
+            const fabAddBtn = document.getElementById('fabAddBtn');
+
+            // Modal Elements
+            const creditModal = document.getElementById('creditModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const cancelModalBtn = document.getElementById('cancelModalBtn');
+            const creditForm = document.getElementById('creditForm');
+            const editItemId = document.getElementById('editItemId');
+            const inputTitle = document.getElementById('inputTitle');
+            const inputAmount = document.getElementById('inputAmount');
+            const toggleExtraAmountBtn = document.getElementById('toggleExtraAmountBtn');
+            const extraAmountPanel = document.getElementById('extraAmountPanel');
+            const extraAmountInput = document.getElementById('extraAmountInput');
+            const cancelExtraAmountBtn = document.getElementById('cancelExtraAmountBtn');
+            const applyExtraAmountBtn = document.getElementById('applyExtraAmountBtn');
+            const extraAmountPreview = document.getElementById('extraAmountPreview');
+            const extraAmountPreviewText = document.getElementById('extraAmountPreviewText');
+            const deleteInModalBtn = document.getElementById('deleteInModalBtn');
+            const saveModalText = document.getElementById('saveModalText');
+
+            // Confirm Delete & Undo Elements
+            const confirmDeleteModal = document.getElementById('confirmDeleteModal');
+            const confirmDeleteDesc = document.getElementById('confirmDeleteDesc');
+            const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+            const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+            const undoToast = document.getElementById('undoToast');
+            const undoToastIcon = document.getElementById('undoToastIcon');
+            const undoToastText = document.getElementById('undoToastText');
+            const undoDeleteBtn = document.getElementById('undoDeleteBtn');
+            const undoBtnLabel = document.getElementById('undoBtnLabel');
+            const undoProgressBar = document.getElementById('undoProgressBar');
+
+            // Toast Elements
+            const toastEl = document.getElementById('toast');
+            const toastIcon = document.getElementById('toastIcon');
+            const toastText = document.getElementById('toastText');
+
+            // Storage Helpers
+            function loadCredits() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed)) {
+                            return parsed.map((item, idx) => ({
+                                ...item,
+                                order: typeof item.order === 'number' ? item.order : idx,
+                                createdAt: typeof item.createdAt === 'number' ? item.createdAt : BASE_TIME + (idx + 1) * 1000,
+                                paidAt: typeof item.paidAt === 'number' ? item.paidAt : (item.paid ? (BASE_TIME + (idx + 1) * 1000) : null)
+                            }));
+                        }
+                    }
+                } catch (err) {
+                    console.error('Failed to load credits:', err);
+                }
+                const seeded = TEMPLATE_CREDITS.map(item => ({
+                    ...item,
+                    paidAt: item.paid ? item.createdAt : null
+                }));
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
+                } catch (err) {
+                    console.error('Failed to seed template credits:', err);
+                }
+                return seeded;
+            }
+
+            function saveCredits() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(credits));
+                } catch (err) {
+                    console.error('Failed to save credits:', err);
+                }
+            }
+
+            function formatAmount(num) {
+                const n = Number(num) || 0;
+                return n.toLocaleString('en-US', {
+                    maximumFractionDigits: 2
+                });
+            }
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function showToast(message, icon = 'check_circle') {
+                toastText.textContent = message;
+                toastIcon.textContent = icon;
+                toastEl.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastEl.classList.remove('show');
+                }, 2200);
+            }
+
+            // Filtering & Sorting
+            function getFilteredList(tab = currentTab) {
+                const isPaidTab = tab === 'paid';
+                const q = searchQuery.trim().toLowerCase();
+                let list = credits.filter(item => item.paid === isPaidTab);
+                if (q) {
+                    list = list.filter(item => item.title.toLowerCase().includes(q));
+                }
+
+                list.sort((a, b) => {
+                    if (sortMode === 'recent') {
+                        if (isPaidTab) {
+                            return (b.paidAt || b.createdAt || 0) - (a.paidAt || a.createdAt || 0);
+                        }
+                        return (b.createdAt || 0) - (a.createdAt || 0);
+                    }
+                    if (sortMode === 'highest') {
+                        return b.amount - a.amount;
+                    }
+                    if (sortMode === 'lowest') {
+                        return a.amount - b.amount;
+                    }
+                    if (sortMode === 'alpha') {
+                        return a.title.localeCompare(b.title);
+                    }
+                    return (typeof a.order === 'number' ? a.order : 9999) - (typeof b.order === 'number' ? b.order : 9999);
+                });
+
+                return list;
+            }
+
+            // Summary Update
+            function updateSummary() {
+                const activeItems = credits.filter(c => !c.paid);
+                const paidItems = credits.filter(c => c.paid);
+
+                const remaining = activeItems.reduce((sum, c) => sum + (Number(c.amount) || 0), 0);
+                const paid = paidItems.reduce((sum, c) => sum + (Number(c.amount) || 0), 0);
+                const total = remaining + paid;
+                const percent = total > 0 ? Math.round((paid / total) * 100) : 0;
+
+                totalRemainingText.textContent = formatAmount(remaining);
+                totalPaidText.textContent = `${formatAmount(paid)} DH`;
+                totalAllText.textContent = `${formatAmount(total)} DH`;
+                paidCountBadge.textContent = String(paidItems.length);
+                activeCountBadge.textContent = String(activeItems.length);
+                progressPercentText.textContent = `${percent}% paid`;
+                progressBarFill.style.width = `${percent}%`;
+                progressBarTrack.setAttribute('aria-valuenow', String(percent));
+
+                activeCountEl.textContent = String(activeItems.length);
+                paidCountEl.textContent = String(paidItems.length);
+            }
+
+            // Sort UI Update
+            function updateSortUI() {
+                const meta = SORT_META[sortMode] || SORT_META.recent;
+                sortBtnLabel.textContent = meta.label;
+                sortBtnIcon.textContent = meta.icon;
+
+                sortDropdownMenu.querySelectorAll('.sort-option').forEach(btn => {
+                    const active = btn.dataset.sort === sortMode;
+                    btn.classList.toggle('active', active);
+                });
+            }
+
+            // Render List
+            function render() {
+                updateSummary();
+                updateSortUI();
+
+                tabActive.classList.toggle('active', currentTab === 'active');
+                tabPaid.classList.toggle('active', currentTab === 'paid');
+
+                const list = getFilteredList();
+                creditList.innerHTML = '';
+
+                if (list.length === 0) {
+                    emptyState.classList.add('visible');
+                    if (searchQuery.trim()) {
+                        emptyIcon.textContent = 'search_off';
+                        emptyTitle.textContent = 'No matching credits';
+                        emptyDesc.textContent = `Nothing matched "${searchQuery.trim()}".`;
+                        emptyAddBtn.classList.remove('visible');
+                    } else if (credits.length === 0) {
+                        emptyIcon.textContent = 'account_balance_wallet';
+                        emptyTitle.textContent = 'No credits yet';
+                        emptyDesc.textContent = 'Keep track of your bills, debts, and recurring payments in one place.';
+                        emptyAddBtn.classList.add('visible');
+                    } else if (currentTab === 'active') {
+                        emptyIcon.textContent = 'task_alt';
+                        emptyTitle.textContent = 'All caught up!';
+                        emptyDesc.textContent = 'No active credits remaining. Tap + Add to create one.';
+                        emptyAddBtn.classList.add('visible');
+                    } else {
+                        emptyIcon.textContent = 'history';
+                        emptyTitle.textContent = 'No paid credits yet';
+                        emptyDesc.textContent = 'Check off an active credit to move it here.';
+                        emptyAddBtn.classList.remove('visible');
+                    }
+                    return;
+                }
+
+                emptyState.classList.remove('visible');
+                emptyAddBtn.classList.remove('visible');
+
+                const isManual = sortMode === 'manual';
+
+                list.forEach((item, index) => {
+                    const card = document.createElement('article');
+                    card.className = `credit-card${item.paid ? ' is-paid' : ''}`;
+                    card.dataset.id = item.id;
+
+                    const dragHandleHtml = isManual ? `
+                        <div class="drag-handle" title="Drag to reorder" aria-label="Drag to reorder">
+                            <span class="material-symbols-rounded">drag_indicator</span>
+                        </div>
+                    ` : '';
+
+                    const moveArrowsHtml = isManual ? `
+                        <div class="move-arrows">
+                            <button type="button" class="move-arrow-btn" data-action="move-up" ${index === 0 ? 'disabled' : ''} aria-label="Move up">
+                                <span class="material-symbols-rounded">keyboard_arrow_up</span>
+                            </button>
+                            <button type="button" class="move-arrow-btn" data-action="move-down" ${index === list.length - 1 ? 'disabled' : ''} aria-label="Move down">
+                                <span class="material-symbols-rounded">keyboard_arrow_down</span>
+                            </button>
+                        </div>
+                    ` : '';
+
+                    const actionsHtml = item.paid ? `
+                        ${moveArrowsHtml}
+                        <button type="button" class="reuse-btn" data-action="reuse" title="Move back to Active">
+                            <span class="material-symbols-rounded">replay</span>
+                            <span>Re-use</span>
+                        </button>
+                        <button type="button" class="action-icon-btn" data-action="edit" title="Edit" aria-label="Edit ${escapeHtml(item.title)}">
+                            <span class="material-symbols-rounded">edit</span>
+                        </button>
+                    ` : `
+                        ${moveArrowsHtml}
+                        <button type="button" class="action-icon-btn" data-action="edit" title="Edit" aria-label="Edit ${escapeHtml(item.title)}">
+                            <span class="material-symbols-rounded">edit</span>
+                        </button>
+                    `;
+
+                    card.innerHTML = `
+                        ${dragHandleHtml}
+                        <button type="button" class="check-btn${item.paid ? ' paid' : ''}" data-action="toggle" aria-label="${item.paid ? 'Mark as unpaid' : 'Mark as paid'}">
+                            <span class="material-symbols-rounded">check</span>
+                        </button>
+                        <div class="card-info">
+                            <div class="card-title">${escapeHtml(item.title)}</div>
+                            <div class="card-amount tabular-nums">${formatAmount(item.amount)}<span>DH</span></div>
+                        </div>
+                        <div class="card-actions">
+                            ${actionsHtml}
+                        </div>
+                    `;
+
+                    creditList.appendChild(card);
+                });
+
+                if (isManual) {
+                    attachSmoothDragHandlers();
+                }
+            }
+
+            // Single-Step Manual Move
+            function moveItemByOffset(id, offset) {
+                const list = getFilteredList();
+                const idx = list.findIndex(item => item.id === id);
+                if (idx === -1) return;
+                const targetIdx = idx + offset;
+                if (targetIdx < 0 || targetIdx >= list.length) return;
+
+                const reordered = list.slice();
+                const [moved] = reordered.splice(idx, 1);
+                reordered.splice(targetIdx, 0, moved);
+
+                applyManualOrder(reordered.map(i => i.id));
+                render();
+            }
+
+            function applyManualOrder(orderedIds) {
+                orderedIds.forEach((id, index) => {
+                    const found = credits.find(c => c.id === id);
+                    if (found) found.order = index;
+                });
+                saveCredits();
+            }
+
+            // Smooth GPU-Accelerated Pointer-Events Drag-and-Drop
+            function attachSmoothDragHandlers() {
+                const handles = creditList.querySelectorAll('.drag-handle');
+                handles.forEach(handle => {
+                    handle.addEventListener('pointerdown', onDragStart);
+                });
+            }
+
+            function onDragStart(e) {
+                e.preventDefault();
+                const handle = e.currentTarget;
+                const draggedCard = handle.closest('.credit-card');
+                if (!draggedCard) return;
+
+                const cards = Array.from(creditList.querySelectorAll('.credit-card'));
+                if (cards.length < 2) return;
+
+                const startIndex = cards.indexOf(draggedCard);
+                let currentIndex = startIndex;
+                const startY = e.clientY;
+
+                const rects = cards.map(c => c.getBoundingClientRect());
+                const draggedRect = rects[startIndex];
+                const gap = cards.length > 1 ? Math.max(0, rects[1].top - rects[0].bottom) : 10;
+                const stepHeight = draggedRect.height + gap;
+
+                draggedCard.classList.add('dragging');
+                if (navigator.vibrate) navigator.vibrate(10);
+
+                handle.setPointerCapture(e.pointerId);
+
+                function onPointerMove(moveEvent) {
+                    const deltaY = moveEvent.clientY - startY;
+                    draggedCard.style.transform = `translate3d(0, ${deltaY}px, 0) scale(1.02)`;
+
+                    const shiftSteps = Math.round(deltaY / stepHeight);
+                    const newIndex = Math.max(0, Math.min(cards.length - 1, startIndex + shiftSteps));
+
+                    if (newIndex !== currentIndex) {
+                        currentIndex = newIndex;
+                        if (navigator.vibrate) navigator.vibrate(6);
+                    }
+
+                    cards.forEach((card, i) => {
+                        if (card === draggedCard) return;
+                        let shift = 0;
+                        if (startIndex < currentIndex && i > startIndex && i <= currentIndex) {
+                            shift = -stepHeight;
+                        } else if (startIndex > currentIndex && i >= currentIndex && i < startIndex) {
+                            shift = stepHeight;
+                        }
+                        card.style.transform = shift ? `translate3d(0, ${shift}px, 0)` : '';
+                    });
+                }
+
+                function onPointerEnd() {
+                    handle.removeEventListener('pointermove', onPointerMove);
+                    handle.removeEventListener('pointerup', onPointerEnd);
+                    handle.removeEventListener('pointercancel', onPointerEnd);
+
+                    const settleY = (currentIndex - startIndex) * stepHeight;
+                    draggedCard.style.transition = 'transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease';
+                    draggedCard.style.transform = `translate3d(0, ${settleY}px, 0) scale(1)`;
+
+                    setTimeout(() => {
+                        draggedCard.classList.remove('dragging');
+                        cards.forEach(c => {
+                            c.style.transform = '';
+                            c.style.transition = '';
+                        });
+
+                        if (currentIndex !== startIndex) {
+                            const ids = cards.map(c => c.dataset.id);
+                            const [movedId] = ids.splice(startIndex, 1);
+                            ids.splice(currentIndex, 0, movedId);
+                            applyManualOrder(ids);
+                            showToast('Order updated', 'drag_indicator');
+                        }
+                        render();
+                    }, 180);
+                }
+
+                handle.addEventListener('pointermove', onPointerMove);
+                handle.addEventListener('pointerup', onPointerEnd);
+                handle.addEventListener('pointercancel', onPointerEnd);
+            }
+
+            // Extra Amount Helpers
+            function hideExtraAmountPanel() {
+                extraAmountPanel.classList.remove('open');
+                extraAmountInput.value = '';
+                extraAmountPreview.classList.remove('visible');
+                extraAmountPreviewText.textContent = '';
+            }
+
+            function updateExtraAmountPreview() {
+                const base = parseFloat(inputAmount.value) || 0;
+                const extra = parseFloat(extraAmountInput.value);
+                if (!isNaN(extra) && extra > 0) {
+                    const sum = Math.round((base + extra) * 100) / 100;
+                    extraAmountPreviewText.textContent = `${formatAmount(base)} + ${formatAmount(extra)} = ${formatAmount(sum)} DH`;
+                    extraAmountPreview.classList.add('visible');
+                } else {
+                    extraAmountPreview.classList.remove('visible');
+                    extraAmountPreviewText.textContent = '';
+                }
+            }
+
+            // Modal Helpers
+            function openAddModal() {
+                editItemId.value = '';
+                inputTitle.value = '';
+                inputAmount.value = '';
+                modalTitle.textContent = 'Add Credit';
+                saveModalText.textContent = 'Add Credit';
+                deleteInModalBtn.classList.remove('visible');
+                toggleExtraAmountBtn.classList.remove('visible');
+                hideExtraAmountPanel();
+                creditModal.classList.add('open');
+                setTimeout(() => inputTitle.focus(), 80);
+            }
+
+            function openEditModal(id) {
+                const item = credits.find(c => c.id === id);
+                if (!item) return;
+                editItemId.value = item.id;
+                inputTitle.value = item.title;
+                inputAmount.value = item.amount;
+                modalTitle.textContent = 'Edit Credit';
+                saveModalText.textContent = 'Save Changes';
+                deleteInModalBtn.classList.add('visible');
+                toggleExtraAmountBtn.classList.add('visible');
+                hideExtraAmountPanel();
+                creditModal.classList.add('open');
+                setTimeout(() => inputTitle.focus(), 80);
+            }
+
+            function closeModal() {
+                hideExtraAmountPanel();
+                creditModal.classList.remove('open');
+            }
+
+            // Safe Delete Confirmation & 5-Second Undo Helpers
+            function openConfirmDeleteModal(id) {
+                const item = credits.find(c => c.id === id);
+                if (!item) return;
+                pendingDeleteId = id;
+                confirmDeleteDesc.innerHTML = `Are you sure you want to delete <strong>"${escapeHtml(item.title)}"</strong> (<strong>${formatAmount(item.amount)} DH</strong>)?`;
+                confirmDeleteModal.classList.add('open');
+            }
+
+            function closeConfirmDeleteModal() {
+                pendingDeleteId = null;
+                confirmDeleteModal.classList.remove('open');
+            }
+
+            function clearUndoState() {
+                if (undoCountdownTimer) {
+                    clearInterval(undoCountdownTimer);
+                    undoCountdownTimer = null;
+                }
+                undoToast.classList.remove('show');
+                undoProgressBar.style.transition = 'none';
+                undoProgressBar.style.transform = 'scaleX(1)';
+                undoAction = null;
+            }
+
+            function showUndoSnackbar({ message, icon = 'delete', onUndo }) {
+                clearUndoState();
+                undoAction = onUndo;
+                undoRemainingSec = 3;
+
+                undoToastIcon.textContent = icon;
+                undoToastText.textContent = message;
+                undoBtnLabel.textContent = `Undo (${undoRemainingSec}s)`;
+                undoToast.classList.add('show');
+
+                undoProgressBar.style.transition = 'none';
+                undoProgressBar.style.transform = 'scaleX(1)';
+                void undoProgressBar.offsetWidth;
+                undoProgressBar.style.transition = 'transform 3s linear';
+                undoProgressBar.style.transform = 'scaleX(0)';
+
+                undoCountdownTimer = setInterval(() => {
+                    undoRemainingSec -= 1;
+                    if (undoRemainingSec <= 0) {
+                        clearUndoState();
+                    } else {
+                        undoBtnLabel.textContent = `Undo (${undoRemainingSec}s)`;
+                    }
+                }, 1000);
+            }
+
+            // Event Listeners: Tabs
+            tabActive.addEventListener('click', () => {
+                currentTab = 'active';
+                render();
+            });
+
+            tabPaid.addEventListener('click', () => {
+                currentTab = 'paid';
+                render();
+            });
+
+            // Event Listeners: Search
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                clearSearchBtn.classList.toggle('visible', searchQuery.length > 0);
+                render();
+            });
+
+            clearSearchBtn.addEventListener('click', () => {
+                searchQuery = '';
+                searchInput.value = '';
+                clearSearchBtn.classList.remove('visible');
+                searchInput.focus();
+                render();
+            });
+
+            // Event Listeners: Sort Dropdown (Click to open, never auto-cycles)
+            function closeSortMenu() {
+                sortDropdownMenu.classList.remove('open');
+                sortDropdownBtn.setAttribute('aria-expanded', 'false');
+            }
+
+            sortDropdownBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = sortDropdownMenu.classList.contains('open');
+                if (isOpen) {
+                    closeSortMenu();
+                } else {
+                    sortDropdownMenu.classList.add('open');
+                    sortDropdownBtn.setAttribute('aria-expanded', 'true');
+                }
+            });
+
+            sortDropdownMenu.querySelectorAll('.sort-option').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    sortMode = btn.dataset.sort;
+                    localStorage.setItem(SORT_KEY, sortMode);
+                    closeSortMenu();
+                    render();
+                });
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.sort-wrapper')) {
+                    closeSortMenu();
+                }
+            });
+
+            // Event Listeners: List Actions (Delegation)
+            creditList.addEventListener('click', (e) => {
+                const actionBtn = e.target.closest('[data-action]');
+                if (!actionBtn) return;
+                const card = actionBtn.closest('.credit-card');
+                if (!card) return;
+                const id = card.dataset.id;
+                const action = actionBtn.dataset.action;
+
+                if (action === 'toggle') {
+                    const item = credits.find(c => c.id === id);
+                    if (item) {
+                        if (!item.paid) {
+                            const prevPaid = item.paid;
+                            const prevPaidAt = item.paidAt;
+                            const prevOrder = item.order;
+
+                            item.paid = true;
+                            item.paidAt = Date.now();
+                            saveCredits();
+                            render();
+
+                            showUndoSnackbar({
+                                message: `Marked "${item.title}" as paid`,
+                                icon: 'check_circle',
+                                onUndo: () => {
+                                    const target = credits.find(c => c.id === id);
+                                    if (target) {
+                                        target.paid = prevPaid;
+                                        target.paidAt = prevPaidAt;
+                                        target.order = prevOrder;
+                                        saveCredits();
+                                        render();
+                                        showToast(`Restored "${target.title}" to Active`, 'replay');
+                                    }
+                                }
+                            });
+                        } else {
+                            item.paid = false;
+                            item.paidAt = null;
+                            saveCredits();
+                            showToast(`Moved "${item.title}" to Active`, 'replay');
+                            render();
+                        }
+                    }
+                } else if (action === 'reuse') {
+                    const item = credits.find(c => c.id === id);
+                    if (item) {
+                        item.paid = false;
+                        item.paidAt = null;
+                        saveCredits();
+                        showToast(`Re-used "${item.title}"`, 'replay');
+                        render();
+                    }
+                } else if (action === 'edit') {
+                    openEditModal(id);
+                } else if (action === 'move-up') {
+                    moveItemByOffset(id, -1);
+                } else if (action === 'move-down') {
+                    moveItemByOffset(id, 1);
+                }
+            });
+
+            // Event Listeners: Add / Edit Modal
+            fabAddBtn.addEventListener('click', openAddModal);
+            emptyAddBtn.addEventListener('click', openAddModal);
+            closeModalBtn.addEventListener('click', closeModal);
+            cancelModalBtn.addEventListener('click', closeModal);
+            creditModal.addEventListener('click', (e) => {
+                if (e.target === creditModal) closeModal();
+            });
+
+            toggleExtraAmountBtn.addEventListener('click', () => {
+                if (extraAmountPanel.classList.contains('open')) {
+                    hideExtraAmountPanel();
+                } else {
+                    extraAmountPanel.classList.add('open');
+                    updateExtraAmountPreview();
+                    setTimeout(() => extraAmountInput.focus(), 60);
+                }
+            });
+
+            cancelExtraAmountBtn.addEventListener('click', hideExtraAmountPanel);
+            extraAmountInput.addEventListener('input', updateExtraAmountPreview);
+            inputAmount.addEventListener('input', () => {
+                if (extraAmountPanel.classList.contains('open')) {
+                    updateExtraAmountPreview();
+                }
+            });
+
+            applyExtraAmountBtn.addEventListener('click', () => {
+                const base = parseFloat(inputAmount.value) || 0;
+                const extra = parseFloat(extraAmountInput.value);
+                if (isNaN(extra) || extra <= 0) return;
+                const newTotal = Math.round((base + extra) * 100) / 100;
+                inputAmount.value = newTotal;
+                hideExtraAmountPanel();
+                showToast(`Added +${formatAmount(extra)} DH`, 'add_circle');
+            });
+
+            extraAmountInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    applyExtraAmountBtn.click();
+                }
+            });
+
+            deleteInModalBtn.addEventListener('click', () => {
+                const id = editItemId.value;
+                if (!id) return;
+                openConfirmDeleteModal(id);
+            });
+
+            cancelDeleteBtn.addEventListener('click', closeConfirmDeleteModal);
+            confirmDeleteModal.addEventListener('click', (e) => {
+                if (e.target === confirmDeleteModal) closeConfirmDeleteModal();
+            });
+
+            confirmDeleteBtn.addEventListener('click', () => {
+                if (!pendingDeleteId) return;
+                const idx = credits.findIndex(c => c.id === pendingDeleteId);
+                if (idx === -1) {
+                    closeConfirmDeleteModal();
+                    return;
+                }
+                const deletedItem = { ...credits[idx] };
+                const deletedIndex = idx;
+                credits.splice(idx, 1);
+                saveCredits();
+                closeConfirmDeleteModal();
+                closeModal();
+                render();
+
+                showUndoSnackbar({
+                    message: `Deleted "${deletedItem.title}" (${formatAmount(deletedItem.amount)} DH)`,
+                    icon: 'delete',
+                    onUndo: () => {
+                        const insertAt = Math.min(Math.max(0, deletedIndex), credits.length);
+                        credits.splice(insertAt, 0, deletedItem);
+                        saveCredits();
+                        render();
+                        showToast(`Restored "${deletedItem.title}"`, 'restore_from_trash');
+                    }
+                });
+            });
+
+            undoDeleteBtn.addEventListener('click', () => {
+                if (typeof undoAction === 'function') {
+                    const fn = undoAction;
+                    clearUndoState();
+                    fn();
+                }
+            });
+
+            creditForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const title = inputTitle.value.trim();
+                const amount = parseFloat(inputAmount.value);
+                if (!title || isNaN(amount) || amount <= 0) return;
+
+                const id = editItemId.value;
+                if (id) {
+                    const item = credits.find(c => c.id === id);
+                    if (item) {
+                        item.title = title;
+                        item.amount = Math.round(amount * 100) / 100;
+                        saveCredits();
+                        showToast(`Updated "${title}"`, 'check_circle');
+                    }
+                } else {
+                    const maxOrder = credits.reduce((max, c) => Math.max(max, typeof c.order === 'number' ? c.order : 0), -1);
+                    credits.push({
+                        id: 'c_' + Date.now(),
+                        title,
+                        amount: Math.round(amount * 100) / 100,
+                        paid: currentTab === 'paid',
+                        order: maxOrder + 1,
+                        createdAt: Date.now()
+                    });
+                    saveCredits();
+                    showToast(`Added "${title}"`, 'add_circle');
+                }
+
+                closeModal();
+                render();
+            });
+
+            // Initial Render
+            render();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+</body>
+</html>
+```
